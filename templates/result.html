@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Result</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; }
+        h1 { color: #333; }
+        .result { margin: 1rem 0; font-size: 1.2rem; }
+        .error { color: #D8000C; background-color: #FFD2D2; padding: 1rem; border-radius: 4px; }
+        a { display: inline-block; margin-top: 1rem; padding: 0.75rem 1.5rem; background-color: #007BFF; color: white; text-decoration: none; border-radius: 4px; transition: background-color 0.3s; }
+        a:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>BMI Result</h1>
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% elif bmi and category %}
+            <div class="result">
+                <p>Your BMI is: <strong>{{ bmi }}</strong></p>
+                <p>This is considered: <strong>{{ category }}</strong></p>
+            </div>
+        {% endif %}
+        <a href="/">Calculate Again</a>
+    </div>
+</body>
+</html>
